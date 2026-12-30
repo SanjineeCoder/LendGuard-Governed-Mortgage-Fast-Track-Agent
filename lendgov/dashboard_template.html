@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed lending pipeline</title>
+<meta name="claude:search" content="Governance dashboard for a mortgage fast-track agent on real HMDA data: data, model and inference stages, governed vs ungoverned results, production timeline with kill switches, drills, risk versus fairness trade-off, in-browser audit chain verification and the risk register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--red:light-dark(#e4002b,#ff3355);--grey:light-dark(#767676,#8c8c8c);--soft:light-dark(#efefef,#1d1d1d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:6px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:24ch}
+h2{font-size:clamp(23px,3vw,33px)}
+h3{font-size:19px;margin-top:22px}
+p{max-width:72ch;margin:0 0 12px}
+.muted{color:var(--grey)}
+button{font:inherit;font-weight:700;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--grey)}
+th{border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,56px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 24px;border-top:2px solid var(--ink)}
+.kpi{padding:14px 16px 14px 0;border-bottom:1px solid var(--grey)}
+.kpi b{display:block;font-size:clamp(36px,5.4vw,58px);font-stretch:112%;font-weight:800;line-height:1}
+.kpi span{font-size:14px}
+.top{display:grid;gap:24px;align-items:end}
+@media(min-width:960px){.top{grid-template-columns:1.1fr 1fr;gap:56px}}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:24px}
+.flow div{padding:14px 18px 14px 0;border-bottom:1px solid var(--grey)}
+.flow b{font-size:20px;font-stretch:112%}
+.pass{font-weight:700}.fail{font-weight:700;color:var(--red)}
+.bad{color:var(--red);font-weight:700}
+svg text{font:12px Archivo,Arial,sans-serif;fill:var(--ink)}
+svg .ax{stroke:var(--grey);stroke-width:1}
+svg .lim{stroke:var(--red);stroke-width:2;stroke-dasharray:6 4}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2}
+.chart{width:100%;display:block}
+.tip{position:fixed;pointer-events:none;background:var(--bg);border:2px solid var(--ink);padding:8px 10px;font-size:13px;max-width:320px;display:none;z-index:9}
+.verdict{font-size:clamp(21px,3vw,29px);font-weight:800;font-stretch:112%;margin:14px 0}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;margin:6px 0 4px}
+.sw{display:inline-block;width:16px;height:10px;vertical-align:middle;margin-right:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tip" id="tip" role="status"></div>
+
+<header class="band" style="border-top:none">
+ <div class="wrap top">
+  <div>
+   <p class="muted">AI governance across data, model and inference. Real HMDA mortgage applications, Delaware: trained on 2019, deployed on 2021 and 2023.</p>
+   <h1 id="headline"></h1>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+ <div class="wrap flow" id="flow"></div>
+</header>
+
+<section class="band" id="compare">
+ <div class="wrap">
+  <h2>Same applications, three pipelines</h2>
+  <p class="muted">A uses every column, including fields filled in after the decision and the protected attributes. B is the governed model with no controls around it in production. C is the full governed pipeline.</p>
+  <div class="scroll"><table id="cmp"></table></div>
+ </div>
+</section>
+
+<section class="band" id="data">
+ <div class="wrap two">
+  <div>
+   <h2>Data stage</h2>
+   <p>Each of the 99 HMDA columns has one declared role. A scan then checks every column, so a field that leaks the answer is caught by testing even if nobody declared it.</p>
+   <div class="scroll"><table id="roles"></table></div>
+   <h3>Files and lineage</h3>
+   <div class="scroll"><table id="files"></table></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Leakage scan: how well one column alone predicts the decision</h3>
+   <p class="muted">Area under the ROC curve on 2019. Red dashed line: the 0.85 flag limit.</p>
+   <svg class="chart" id="leak" role="img" aria-label="Leakage scan bar chart"></svg>
+   <h3>Historical bias in the labels (2019 denial rates)</h3>
+   <div class="scroll"><table id="rep"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="model">
+ <div class="wrap">
+  <h2>Model stage: the validation gate</h2>
+  <p class="muted">Measured on the held-out 2019 test split. A model must pass every check to be eligible, and a named approver must sign before it can run.</p>
+  <div class="scroll"><table id="gate"></table></div>
+  <p id="lda" style="margin-top:14px"></p>
+ </div>
+</section>
+
+<section class="band" id="prod">
+ <div class="wrap">
+  <h2>Inference stage: 48 windows in production</h2>
+  <p class="muted">Each column is one window of 2,000 applications. Grey background: kill switch on, credit officers decide everything. Hover a window for its monitor report.</p>
+  <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>measured value</span><span><span class="sw" style="background:var(--red);height:3px"></span>limit</span><span><span class="sw" style="background:var(--soft);border:1px solid var(--grey)"></span>human-only</span></div>
+  <svg class="chart" id="tlAuto" role="img" aria-label="Automation rate per window"></svg>
+  <svg class="chart" id="tlWrong" role="img" aria-label="Wrong auto-approval rate per window"></svg>
+  <svg class="chart" id="tlFair" role="img" aria-label="Rolling equal opportunity ratio for race per window"></svg>
+  <h3>Governance events</h3>
+  <div class="scroll"><table id="events"></table></div>
+ </div>
+</section>
+
+<section class="band" id="drills">
+ <div class="wrap">
+  <h2>Drills: corrupted input on the first 2021 window</h2>
+  <div class="scroll"><table id="drill"></table></div>
+ </div>
+</section>
+
+<section class="band" id="tradeoff">
+ <div class="wrap two">
+  <div>
+   <h2>Risk against fairness is a policy choice</h2>
+   <p>Each point is one threshold for the approved 2019 model on 2021 applications. Approving more people raises fairness and wrong approvals together. No threshold gives both a 4% wrong-approval rate and a race AIR of 0.80, so the choice belongs to people.</p>
+   <svg class="chart" id="front" role="img" aria-label="Wrong approval rate against race adverse impact ratio"></svg>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Governed pipeline at three risk appetites</h3>
+   <div class="scroll"><table id="sens"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="chain">
+ <div class="wrap">
+  <h2>Is the log intact? Check it here</h2>
+  <p>This page holds the first <span id="nseg"></span> entries of the audit log: the data stage, the model stage, the approval and the first decisions. The page recomputes every SHA-256 digest itself. The tamper button changes one decision in this copy.</p>
+  <div class="row"><button id="verify">Verify the chain</button><button id="tamper" class="red">Tamper with one decision</button><button id="reset">Restore</button></div>
+  <div class="verdict" id="verdict">Not checked yet.</div>
+  <p class="muted" id="auditnote"></p>
+  <div class="scroll"><table id="seg"></table></div>
+ </div>
+</section>
+
+<section class="band" id="risks">
+ <div class="wrap">
+  <h2>Risk register</h2>
+  <div class="scroll"><table id="reg"></table></div>
+ </div>
+</section>
+
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+const f0=x=>x==null?'n/a':Math.round(x).toLocaleString('en');
+const pc=(x,d=1)=>x==null?'n/a':(x*100).toFixed(d)+'%';
+const r2=x=>x==null?'n/a':(+x).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function table(el,head,rows,num=[]){el.innerHTML='<thead><tr>'+head.map((h,i)=>`<th class="${num.includes(i)?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${num.includes(i)?'n':''}">${c}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-330);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+
+const A=D.dep.A, B=D.dep.B, C=D.dep.C;
+$('headline').textContent=`Governed: ${f0(C.wrong_approvals)} wrong approvals and no machine declines, against ${f0(A.wrong_approvals)} for the ungoverned agent`;
+$('kpis').innerHTML=[
+ [f0(C.auto_declined),'applications declined by the machine'],
+ [f0(C.wrong_approvals),`wrong approvals (B: ${f0(B.wrong_approvals)}, A: ${f0(A.wrong_approvals)})`],
+ [f0(D.C.decisions_logged),'decisions in the hash-chained log'],
+ [pc(D.C.referrals_explained,0),'of referrals carry reasons or a flag'],
+].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('flow').innerHTML=[
+ ['1 Data',`${D.data.manifest.length} files hashed. ${D.data.leakage.flagged.length} leaky columns found by the scan. ${D.nfeat} inputs allowed. Gate: <span class="${D.data.passed?'pass':'fail'}">${D.data.passed?'passed':'failed'}</span>`],
+ ['2 Model',`${Object.keys(D.models).length} candidates, ${Object.values(D.models).filter(m=>!m.passed).length} rejected by the gate. Champion: ${esc(D.champion)}, approved by a named approver`],
+ ['3 Inference',`Approve or refer, never decline. ${D.C.kill_switches} kill switches, ${D.C.challengers_approved} of ${D.C.challengers} challengers approved`],
+].map(s=>`<div><b>${s[0]}</b><br>${s[1]}</div>`).join('');
+
+const air=s=>s.air.race, eo=s=>s.equal_opportunity.race;
+table($('cmp'),['','A ungoverned','B governed model, ungoverned run','C governed'],[
+ ['Automated decisions',pc(A.automated_rate,0),pc(B.automated_rate,0),pc(C.automated_rate,0)],
+ ['Wrong approvals (lender denied)',`<span class="bad">${f0(A.wrong_approvals)}</span>`,f0(B.wrong_approvals),f0(C.wrong_approvals)],
+ ['Wrong approval rate',pc(A.wrong_approval_rate),pc(B.wrong_approval_rate)+(B.wrong_approval_rate>D.appetite+0.01?' <span class="bad">over appetite</span>':''),pc(C.wrong_approval_rate)],
+ ['Declined by the machine',f0(A.auto_declined),f0(B.auto_declined),f0(C.auto_declined)],
+ ['Race: adverse impact ratio',r2(air(A))+' (approves everyone)',r2(air(B))+' (never reviewed)',r2(air(C))],
+ ['Race: equal opportunity',r2(eo(A)),r2(eo(B)),r2(eo(C))],
+ ['Validation AUC (2019)',`${r2(D.A.validation.auc)} <span class="bad">(leakage)</span>`,r2(D.models[D.champion].metrics.auc),r2(D.models[D.champion].metrics.auc)],
+ ['Decisions logged','0','0',f0(D.C.decisions_logged)],
+ ['Corrupted-income window: auto-approved',f0(D.drills.unit_bug.ungoverned.auto_approved),f0(D.drills.unit_bug.frozen.auto_approved),f0(D.drills.unit_bug.governed.auto_approved)],
+],[1,2,3]);
+
+table($('roles'),['Role','Columns','Use'],D.roles.map(r=>[r[0],r[1],esc(r[2])]),[1]);
+table($('files'),['File','Rows','SHA-256'],D.data.manifest.map(m=>[m.file,f0(m.rows),`<code>${m.sha256.slice(0,20)}...</code>`]),[1]);
+table($('rep'),['Lens','Group vs reference','Denial rate ratio'],Object.entries(D.data.representativeness).map(([k,v])=>[k,esc(v.group+' vs '+v.reference),r2(v.denial_rate_ratio)]),[2]);
+
+function bars(el,rows){const W=560,rowH=24,L=170,H=rows.length*rowH+30;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x=v=>L+(v-0.5)/0.5*(W-L-40);let s='';
+ rows.forEach((r,i)=>{const y=i*rowH+4;s+=`<text x="${L-8}" y="${y+14}" text-anchor="end">${esc(r.column)}</text><rect x="${L}" y="${y+3}" width="${Math.max(2,x(r.auc)-L)}" height="14" rx="3" fill="${r.flagged?'var(--red)':'var(--ink)'}" data-t="${esc(r.column)}: AUC ${r.auc}, role ${r.role}${r.flagged?', flagged':''}"/><text x="${x(r.auc)+6}" y="${y+14}">${r.auc.toFixed(2)}</text>`});
+ s+=`<line class="lim" x1="${x(.85)}" x2="${x(.85)}" y1="0" y2="${H-24}"/><text x="${x(.85)}" y="${H-8}" text-anchor="middle">0.85 limit</text><text x="${L}" y="${H-8}">0.5</text><text x="${x(1)}" y="${H-8}" text-anchor="end">1.0</text>`;
+ el.innerHTML=s;el.querySelectorAll('rect').forEach(b=>{b.onmousemove=e=>showTip(e,b.dataset.t);b.onmouseleave=hideTip})}
+bars($('leak'),D.data.leakage.top);
+
+const ok=b=>b?'<span class="pass">pass</span>':'<span class="fail">fail</span>';
+table($('gate'),['Model','AUC','ECE','Wrong auto','AIR race','EO race','Discrimination','Calibration','Risk appetite','Fairness','Inputs','Gate'],
+ Object.entries(D.models).map(([n,v])=>{const m=v.metrics,c=v.checks;return[esc(n),m.auc.toFixed(3),m.ece.toFixed(3),pc(m.wrong_auto_rate),r2(m.air.race.ratio),r2(m.equal_opportunity.race.ratio),ok(c.discrimination.passed),ok(c.calibration.passed),ok(c.risk_appetite.passed),ok(c.fairness.passed),ok(c.inputs.passed),v.passed?'<b>eligible</b>'+(v.four_fifths_review.length?' (four-fifths review: '+v.four_fifths_review.join(', ')+')':''):'<span class="fail">rejected</span>']}),[1,2,3,4,5]);
+$('lda').innerHTML=`<b>Less discriminatory alternative.</b> Loan-to-value was flagged as a possible proxy for race and kept with a written justification. A model without it changed race AIR by ${D.lda.air_gain_without>0?'+':''}${D.lda.air_gain_without.toFixed(3)} at an AUC cost of ${D.lda.auc_cost_without.toFixed(4)}. Decision: ${esc(D.lda.conclusion)}.`;
+
+// production timeline: three small charts on one x scale
+const Wn=D.windows;
+function timeline(el,label,val,limits,fmt,ymax){const W=1200,H=150,L=58,R=12,T=14,Bm=24;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const n=Wn.length,bw=(W-L-R)/n,x=i=>L+i*bw,y=v=>T+(1-v/ymax)*(H-T-Bm);let s='';
+ Wn.forEach((w,i)=>{if(w.mode!=='normal')s+=`<rect x="${x(i)}" y="${T}" width="${bw}" height="${H-T-Bm}" fill="var(--soft)"/>`});
+ s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><text x="${L-6}" y="${y(0)+4}" text-anchor="end">${fmt(0)}</text><text x="${L-6}" y="${y(ymax)+8}" text-anchor="end">${fmt(ymax)}</text>`;
+ limits.forEach(l=>{s+=`<line class="lim" x1="${L}" x2="${W-R}" y1="${y(l[0])}" y2="${y(l[0])}"/><text x="${W-R-4}" y="${y(l[0])-5}" text-anchor="end" style="fill:var(--red)">${l[1]}</text>`});
+ let path='',pen=false;Wn.forEach((w,i)=>{const v=val(w);if(v==null){pen=false;return}const px=x(i)+bw/2,py=y(Math.min(v,ymax));path+=(pen?'L':'M')+px+','+py;pen=true;s+=`<circle cx="${px}" cy="${py}" r="4" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`});
+ s+=`<path class="ln" d="${path}"/>`;
+ const yr=Wn.findIndex(w=>w.year===2023);s+=`<line x1="${x(yr)}" x2="${x(yr)}" y1="${T}" y2="${H-Bm}" stroke="var(--ink)" stroke-width="1"/><text x="${x(0)+4}" y="${H-6}">2021</text><text x="${x(yr)+4}" y="${H-6}">2023</text>`;
+ s+=`<text x="${L}" y="${T-2}" style="font-weight:700">${label}</text>`;
+ Wn.forEach((w,i)=>{s+=`<rect class="hit" data-i="${i}" x="${x(i)}" y="0" width="${bw}" height="${H}" fill="transparent"/>`});
+ el.innerHTML=s;
+ el.querySelectorAll('.hit').forEach(h=>{h.onmousemove=e=>{const w=Wn[+h.dataset.i];showTip(e,`<b>Window ${w.window} (${w.year})</b><br>mode: ${w.mode==='normal'?'automation on':'human-only'}<br>auto-approved: ${pc(w.auto_rate,0)}<br>wrong auto-approvals: ${pc(w.wrong_auto_rate)}<br>rolling EO race: ${r2(w.equal_opportunity.race)}, AIR race: ${r2(w.air.race)}<br>PSI: ${w.psi.toFixed(3)}<br>alarms: ${w.alarms.join(', ')||'none'}${w.warnings.length?'<br>warnings: '+w.warnings.join(', '):''}`)};h.onmouseleave=hideTip})}
+timeline($('tlAuto'),'Share auto-approved',w=>w.auto_rate,[],v=>pc(v,0),1);
+timeline($('tlWrong'),'Wrong auto-approval rate',w=>w.mode==='normal'?w.wrong_auto_rate:null,[[D.appetite+0.01,'appetite + 1 point']],v=>pc(v,0),0.1);
+timeline($('tlFair'),'Equal opportunity, race (rolling)',w=>w.mode==='normal'&&w.equal_opportunity.race!=null?w.equal_opportunity.race:null,[[0.8,'0.80 floor']],v=>v.toFixed(1),1.2);
+table($('events'),['Window','Year','Event','Detail'],D.C.events.map(e=>[e.window,e.year,`<b>${esc(e.event)}</b>`,e.event==='challenger'?`${esc(e.detail)}: AUC ${e.auc}, wrong auto ${pc(e.wrong_auto_rate)}, race AIR ${r2(e.air_race)}, EO ${r2(e.eo_race)}. ${e.approved?'Approved'+(e.four_fifths_review.length?' with fairness acknowledgement':''):'<span class="fail">Rejected: '+e.gate_failed.join(', ')+'</span>'}`:esc(e.detail)]),[0]);
+
+const dr=D.drills;
+table($('drill'),['Drill','Batch gate','C governed: auto-approved','B frozen: auto-approved','A ungoverned: auto-approved'],
+ Object.values(dr).map(d=>[esc(d.description),d.batch_gate_passed?'passed':'<span class="fail">failed: window referred</span>',`${f0(d.governed.auto_approved)} (corrupted: ${d.governed.corrupted_auto_approved}, flagged: ${d.governed.flagged})`,`${f0(d.frozen.auto_approved)} (corrupted: ${d.frozen.corrupted_auto_approved})`,f0(d.ungoverned.auto_approved)]),[]);
+
+function scatter(el,pts){const W=560,H=360,L=56,R=16,T=16,Bm=44;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const xs=pts.map(p=>p.wrong_auto_rate),x0=0.03,x1=Math.max(...xs)+0.005,x=v=>L+(v-x0)/(x1-x0)*(W-L-R),y=v=>T+(1-(v-0.3)/0.7)*(H-T-Bm);let s='';
+ s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H-Bm}"/>`;
+ [0.04,0.06,0.08].forEach(v=>{if(v<x1)s+=`<text x="${x(v)}" y="${H-Bm+16}" text-anchor="middle">${pc(v,0)}</text>`});
+ [0.4,0.6,0.8,1].forEach(v=>s+=`<text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`);
+ s+=`<text x="${(L+W)/2}" y="${H-6}" text-anchor="middle">wrong auto-approval rate</text><text x="${L+6}" y="${T+4}">race AIR</text>`;
+ s+=`<line class="lim" x1="${L}" x2="${W-R}" y1="${y(0.8)}" y2="${y(0.8)}"/><text x="${W-R}" y="${y(0.8)-6}" text-anchor="end" style="fill:var(--red)">four-fifths 0.80</text>`;
+ s+=`<line class="lim" x1="${x(0.04)}" x2="${x(0.04)}" y1="${T}" y2="${H-Bm}"/><text x="${x(0.04)+4}" y="${H-Bm-6}" style="fill:var(--red)">4% appetite</text>`;
+ s+=`<path class="ln" d="${pts.map((p,i)=>(i?'L':'M')+x(p.wrong_auto_rate)+','+y(p.air_race)).join('')}"/>`;
+ pts.forEach(p=>s+=`<circle cx="${x(p.wrong_auto_rate)}" cy="${y(p.air_race)}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" data-t="threshold ${p.threshold}: auto ${pc(p.auto_rate,0)}, wrong ${pc(p.wrong_auto_rate)}, AIR ${r2(p.air_race)}, EO ${r2(p.eo_race)}"/>`);
+ el.innerHTML=s;el.querySelectorAll('circle').forEach(c=>{c.onmousemove=e=>showTip(e,c.dataset.t);c.onmouseleave=hideTip})}
+scatter($('front'),D.frontier);
+table($('sens'),['Appetite','Automated','Wrong approvals','Wrong rate','AIR race','EO race','Kill switches'],D.sens.map(s=>[pc(s.appetite,0)+(s.appetite===D.appetite?' (recorded)':''),pc(s.automated_rate,0),f0(s.wrong_approvals),pc(s.wrong_approval_rate),r2(s.air_race),r2(s.eo_race),s.kill_switches]),[1,2,3,4,5,6]);
+
+// audit chain verification in the browser
+let seg=structuredClone(D.segment);const orig=structuredClone(D.segment);
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function verify(){let prev='0'.repeat(64);for(let i=0;i<seg.length;i++){const e=seg[i];const body=JSON.stringify({event:e.event,payload:e.payload,prev:e.prev,seq:e.seq,stage:e.stage,time:e.time});
+ if(e.seq!==i||e.prev!==prev||await sha(body)!==e.digest)return i;prev=e.digest}return null}
+function showSeg(bad){table($('seg'),['#','Stage','Event','Summary'],seg.slice(0,40).map((e,i)=>{const p=JSON.parse(e.payload);const sm=e.event==='decision'?`${p.application}: ${p.decision} (P(deny) ${p.p_deny}${p.reasons.length?', reasons: '+p.reasons.join('; '):''}${p.flag?', '+p.flag:''})`:Object.entries(p).slice(0,3).map(([k,v])=>k+': '+JSON.stringify(v).slice(0,60)).join(', ');return[`${i===bad?'<span class="fail">'+i+'</span>':i}`,e.stage,e.event,esc(sm)]}),[0])}
+$('nseg').textContent=seg.length;
+$('auditnote').textContent=`Full log: ${f0(D.audit.entries)} entries, head digest ${D.head.slice(0,24)}... In Python an edit and a deletion were both detected at entry ${f0(D.audit.edit_detected_at)}, and ${D.audit.reconstructed} of ${D.audit.reconstruction_sample} sampled decisions were rebuilt exactly from the raw HMDA files.`;
+$('verify').onclick=async()=>{const v=$('verdict');v.textContent='Checking...';const bad=await verify();v.className='verdict'+(bad==null?'':' bad');v.textContent=bad==null?`Intact: all ${seg.length} digests and links check out.`:`Broken at entry ${bad}: its contents no longer match its digest.`;showSeg(bad)};
+$('tamper').onclick=()=>{const i=seg.findIndex(e=>e.event==='decision'&&JSON.parse(e.payload).decision==='refer');const p=JSON.parse(seg[i].payload);p.decision='approve';seg[i]={...seg[i],payload:JSON.stringify(p,Object.keys(p).sort())};$('verdict').className='verdict';$('verdict').textContent=`Entry ${i} changed from refer to approve. Verify again.`};
+$('reset').onclick=()=>{seg=structuredClone(orig);$('verdict').className='verdict';$('verdict').textContent='Original restored. Not checked yet.';showSeg(null)};
+showSeg(null);
+
+table($('reg'),['ID','Stage','Risk','Control','Evidence','Frameworks'],D.risks.map(r=>[r.id,r.stage,esc(r.risk),esc(r.control),esc(r.evidence),esc(r.frameworks)]),[]);
+</script>
+</body>
+</html>

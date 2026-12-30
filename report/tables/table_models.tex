@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\caption{Candidates on the held-out 2019 test split (risk appetite 5\%)}\label{tab:models}\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{lrrrrrrl}\toprule
+Model & AUC & ECE & Auto\% & Wrong\% & AIR & EO & Gate \\ \midrule
+Naive Bayes & 0.804 & 0.017 & 44 & 5.9 & 0.81 & 0.90 & fail: fairness \\
+Logistic regr. & 0.836 & 0.016 & 46 & 6.0 & 0.75 & 0.86 & pass$^*$ \\
+LightGBM & 0.896 & 0.011 & 56 & 4.6 & 0.81 & 0.95 & pass \\
+LightGBM, reweighed & 0.898 & 0.012 & 61 & 5.2 & 0.89 & 1.03 & pass \\
+  -- without LTV & 0.888 & 0.007 & 56 & 4.9 & 0.91 & 1.05 & pass \\
+\bottomrule\end{tabular}
+\\[2pt]\parbox{\columnwidth}{\scriptsize AIR and EO: Black vs White applicants. $^*$Eligible only with a written fairness acknowledgement (AIR below 0.80 for race and ethnicity).}\end{table}

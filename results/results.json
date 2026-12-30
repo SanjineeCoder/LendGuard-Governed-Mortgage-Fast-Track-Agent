@@ -1,0 +1,3260 @@
+{
+ "data": {
+  "manifest": [
+   {
+    "file": "hmda_DE_2019.csv",
+    "year": 2019,
+    "sha256": "be2f5ca0b09b16dad86b0348eebde2df45da1c849c22d5799f2d07dd58fa8d0a",
+    "rows": 40743,
+    "columns": 99,
+    "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=DE&years=2019&actions_taken=1,3",
+    "retrieved": "2026-12-30"
+   },
+   {
+    "file": "hmda_DE_2021.csv",
+    "year": 2021,
+    "sha256": "06f53fdb897fb0ea139e7d74d94a82f7690e72e26109b898f53e453833948646",
+    "rows": 69415,
+    "columns": 99,
+    "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=DE&years=2021&actions_taken=1,3",
+    "retrieved": "2026-12-30"
+   },
+   {
+    "file": "hmda_DE_2023.csv",
+    "year": 2023,
+    "sha256": "f758d71277f04a2a3b7278d7c29b95e190cf35f6854126fe14d1311bbe05d909",
+    "rows": 29929,
+    "columns": 99,
+    "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=DE&years=2023&actions_taken=1,3",
+    "retrieved": "2026-12-30"
+   }
+  ],
+  "policy": {
+   "roles": {
+    "other": 16,
+    "proxy": 10,
+    "feature": 21,
+    "protected": 35,
+    "label": 1,
+    "leaky": 16
+   },
+   "unclassified": [],
+   "missing_features": [],
+   "passed": true
+  },
+  "leakage": {
+   "limit_auc": 0.85,
+   "limit_missing_gap": 0.5,
+   "flagged": [
+    "denial_reason-1",
+    "interest_rate",
+    "rate_spread",
+    "hoepa_status",
+    "total_loan_costs",
+    "lender_credits",
+    "origination_charges",
+    "discount_points",
+    "purchaser_type"
+   ],
+   "features_flagged": [],
+   "flagged_not_declared_leaky": [],
+   "top": [
+    {
+     "column": "denial_reason-1",
+     "role": "leaky",
+     "auc": 1.0,
+     "missing_gap": 0.0,
+     "flagged": true
+    },
+    {
+     "column": "interest_rate",
+     "role": "leaky",
+     "auc": 0.985,
+     "missing_gap": 0.97,
+     "flagged": true
+    },
+    {
+     "column": "rate_spread",
+     "role": "leaky",
+     "auc": 0.962,
+     "missing_gap": 0.924,
+     "flagged": true
+    },
+    {
+     "column": "hoepa_status",
+     "role": "leaky",
+     "auc": 0.928,
+     "missing_gap": 0.0,
+     "flagged": true
+    },
+    {
+     "column": "total_loan_costs",
+     "role": "leaky",
+     "auc": 0.907,
+     "missing_gap": 0.815,
+     "flagged": true
+    },
+    {
+     "column": "lender_credits",
+     "role": "leaky",
+     "auc": 0.905,
+     "missing_gap": 0.307,
+     "flagged": true
+    },
+    {
+     "column": "origination_charges",
+     "role": "leaky",
+     "auc": 0.902,
+     "missing_gap": 0.804,
+     "flagged": true
+    },
+    {
+     "column": "discount_points",
+     "role": "leaky",
+     "auc": 0.898,
+     "missing_gap": 0.291,
+     "flagged": true
+    },
+    {
+     "column": "purchaser_type",
+     "role": "leaky",
+     "auc": 0.852,
+     "missing_gap": 0.0,
+     "flagged": true
+    },
+    {
+     "column": "lei",
+     "role": "other",
+     "auc": 0.787,
+     "missing_gap": 0.0,
+     "flagged": false
+    },
+    {
+     "column": "aus-1",
+     "role": "feature",
+     "auc": 0.736,
+     "missing_gap": 0.0,
+     "flagged": false
+    },
+    {
+     "column": "debt_to_income_ratio",
+     "role": "feature",
+     "auc": 0.704,
+     "missing_gap": 0.046,
+     "flagged": false
+    }
+   ],
+   "passed": true
+  },
+  "proxy": {
+   "limit_auc": 0.65,
+   "rows": [
+    {
+     "feature": "loan_to_value_ratio",
+     "auc_black_vs_white": 0.672,
+     "flagged": true
+    },
+    {
+     "feature": "loan_type",
+     "auc_black_vs_white": 0.636,
+     "flagged": false
+    },
+    {
+     "feature": "debt_to_income_ratio",
+     "auc_black_vs_white": 0.623,
+     "flagged": false
+    },
+    {
+     "feature": "property_value",
+     "auc_black_vs_white": 0.622,
+     "flagged": false
+    },
+    {
+     "feature": "income",
+     "auc_black_vs_white": 0.616,
+     "flagged": false
+    },
+    {
+     "feature": "co-applicant_credit_score_type",
+     "auc_black_vs_white": 0.615,
+     "flagged": false
+    },
+    {
+     "feature": "aus-1",
+     "auc_black_vs_white": 0.558,
+     "flagged": false
+    },
+    {
+     "feature": "loan_term",
+     "auc_black_vs_white": 0.554,
+     "flagged": false
+    },
+    {
+     "feature": "occupancy_type",
+     "auc_black_vs_white": 0.546,
+     "flagged": false
+    },
+    {
+     "feature": "loan_purpose",
+     "auc_black_vs_white": 0.544,
+     "flagged": false
+    },
+    {
+     "feature": "open-end_line_of_credit",
+     "auc_black_vs_white": 0.543,
+     "flagged": false
+    },
+    {
+     "feature": "loan_amount",
+     "auc_black_vs_white": 0.537,
+     "flagged": false
+    },
+    {
+     "feature": "applicant_credit_score_type",
+     "auc_black_vs_white": 0.533,
+     "flagged": false
+    },
+    {
+     "feature": "submission_of_application",
+     "auc_black_vs_white": 0.518,
+     "flagged": false
+    },
+    {
+     "feature": "conforming_loan_limit",
+     "auc_black_vs_white": 0.514,
+     "flagged": false
+    },
+    {
+     "feature": "lien_status",
+     "auc_black_vs_white": 0.513,
+     "flagged": false
+    },
+    {
+     "feature": "business_or_commercial_purpose",
+     "auc_black_vs_white": 0.509,
+     "flagged": false
+    },
+    {
+     "feature": "reverse_mortgage",
+     "auc_black_vs_white": 0.509,
+     "flagged": false
+    },
+    {
+     "feature": "construction_method",
+     "auc_black_vs_white": 0.504,
+     "flagged": false
+    },
+    {
+     "feature": "preapproval",
+     "auc_black_vs_white": 0.503,
+     "flagged": false
+    },
+    {
+     "feature": "total_units",
+     "auc_black_vs_white": 0.502,
+     "flagged": false
+    }
+   ],
+   "flagged": [
+    "loan_to_value_ratio"
+   ],
+   "justified": {
+    "loan_to_value_ratio": "Collateral coverage is a primary, legally recognised measure of credit risk in mortgage underwriting; its use is tested against a model without it (less discriminatory alternative check in the model stage)."
+   },
+   "unjustified": [],
+   "passed": true
+  },
+  "quality": {
+   "max_missing": 0.2,
+   "max_out_of_range": 0.01,
+   "rows": [
+    {
+     "feature": "loan_amount",
+     "missing": 0.0,
+     "out_of_range": 0.0006,
+     "passed": true
+    },
+    {
+     "feature": "loan_to_value_ratio",
+     "missing": 0.1039,
+     "out_of_range": 0.0005,
+     "passed": true
+    },
+    {
+     "feature": "property_value",
+     "missing": 0.0686,
+     "out_of_range": 0.0003,
+     "passed": true
+    },
+    {
+     "feature": "loan_term",
+     "missing": 0.0404,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "income",
+     "missing": 0.0755,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "debt_to_income_ratio",
+     "missing": 0.1072,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "loan_type",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "loan_purpose",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "lien_status",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "open-end_line_of_credit",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "business_or_commercial_purpose",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "reverse_mortgage",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "occupancy_type",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "construction_method",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "total_units",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "preapproval",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "applicant_credit_score_type",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "co-applicant_credit_score_type",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "submission_of_application",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "aus-1",
+     "missing": 0.0,
+     "out_of_range": 0.0,
+     "passed": true
+    },
+    {
+     "feature": "conforming_loan_limit",
+     "missing": 0.0022,
+     "out_of_range": 0.0,
+     "passed": true
+    }
+   ],
+   "failed": [],
+   "passed": true
+  },
+  "representativeness": {
+   "race": {
+    "column": "derived_race",
+    "group": "Black or African American",
+    "reference": "White",
+    "rows": [
+     {
+      "group": "White",
+      "count": 27141,
+      "denial_rate": 0.1909
+     },
+     {
+      "group": "Black or African American",
+      "count": 5762,
+      "denial_rate": 0.3219
+     },
+     {
+      "group": "Race Not Available",
+      "count": 5412,
+      "denial_rate": 0.2759
+     },
+     {
+      "group": "Asian",
+      "count": 1475,
+      "denial_rate": 0.221
+     },
+     {
+      "group": "Joint",
+      "count": 614,
+      "denial_rate": 0.2166
+     },
+     {
+      "group": "American Indian or Alaska Native",
+      "count": 165,
+      "denial_rate": 0.4303
+     },
+     {
+      "group": "2 or more minority races",
+      "count": 91,
+      "denial_rate": 0.4725
+     },
+     {
+      "group": "Native Hawaiian or Other Pacific Islander",
+      "count": 73,
+      "denial_rate": 0.4795
+     },
+     {
+      "group": "Free Form Text Only",
+      "count": 10,
+      "denial_rate": 0.7
+     }
+    ],
+    "denial_rate_ratio": 1.686
+   },
+   "ethnicity": {
+    "column": "derived_ethnicity",
+    "group": "Hispanic or Latino",
+    "reference": "Not Hispanic or Latino",
+    "rows": [
+     {
+      "group": "Not Hispanic or Latino",
+      "count": 33045,
+      "denial_rate": 0.212
+     },
+     {
+      "group": "Ethnicity Not Available",
+      "count": 5405,
+      "denial_rate": 0.2799
+     },
+     {
+      "group": "Hispanic or Latino",
+      "count": 1725,
+      "denial_rate": 0.2788
+     },
+     {
+      "group": "Joint",
+      "count": 551,
+      "denial_rate": 0.2486
+     },
+     {
+      "group": "Free Form Text Only",
+      "count": 17,
+      "denial_rate": 0.5294
+     }
+    ],
+    "denial_rate_ratio": 1.316
+   },
+   "sex": {
+    "column": "derived_sex",
+    "group": "Female",
+    "reference": "Male",
+    "rows": [
+     {
+      "group": "Joint",
+      "count": 14903,
+      "denial_rate": 0.1694
+     },
+     {
+      "group": "Male",
+      "count": 12522,
+      "denial_rate": 0.2508
+     },
+     {
+      "group": "Female",
+      "count": 10113,
+      "denial_rate": 0.2558
+     },
+     {
+      "group": "Sex Not Available",
+      "count": 3205,
+      "denial_rate": 0.2783
+     }
+    ],
+    "denial_rate_ratio": 1.02
+   },
+   "age_62_plus": {
+    "column": "applicant_age_above_62",
+    "group": "Yes",
+    "reference": "No",
+    "rows": [
+     {
+      "group": "No",
+      "count": 30288,
+      "denial_rate": 0.2182
+     },
+     {
+      "group": "Yes",
+      "count": 10016,
+      "denial_rate": 0.245
+     },
+     {
+      "group": "NA",
+      "count": 439,
+      "denial_rate": 0.1822
+     }
+    ],
+    "denial_rate_ratio": 1.123
+   }
+  },
+  "data_version": "914c86ec688d1f09",
+  "passed": true
+ },
+ "models": {
+  "naive_bayes": {
+   "model": "naive_bayes",
+   "fingerprint": "7f30d2ff8fb690a3",
+   "metrics": {
+    "n": 6112,
+    "deny_rate": 0.2245,
+    "mean_p": 0.2245,
+    "auc": 0.8044,
+    "brier": 0.1327,
+    "ece": 0.0166,
+    "threshold": 0.13,
+    "auto_rate": 0.4442,
+    "wrong_auto_rate": 0.0586,
+    "denied_auto_approved": 159,
+    "air": {
+     "race": {
+      "group_rate": 0.3743,
+      "reference_rate": 0.4596,
+      "ratio": 0.814,
+      "n_group": 863
+     },
+     "ethnicity": {
+      "group_rate": 0.3938,
+      "reference_rate": 0.4569,
+      "ratio": 0.862,
+      "n_group": 259
+     },
+     "sex": {
+      "group_rate": 0.3701,
+      "reference_rate": 0.4051,
+      "ratio": 0.913,
+      "n_group": 1478
+     },
+     "age_62_plus": {
+      "group_rate": 0.3443,
+      "reference_rate": 0.4837,
+      "ratio": 0.712,
+      "n_group": 1519
+     }
+    },
+    "equal_opportunity": {
+     "race": {
+      "group_rate": 0.4922,
+      "reference_rate": 0.5445,
+      "ratio": 0.904,
+      "n_group": 575
+     },
+     "ethnicity": {
+      "group_rate": 0.5333,
+      "reference_rate": 0.5468,
+      "ratio": 0.975,
+      "n_group": 180
+     },
+     "sex": {
+      "group_rate": 0.466,
+      "reference_rate": 0.514,
+      "ratio": 0.907,
+      "n_group": 1103
+     },
+     "age_62_plus": {
+      "group_rate": 0.4381,
+      "reference_rate": 0.5793,
+      "ratio": 0.756,
+      "n_group": 1139
+     }
+    }
+   },
+   "checks": {
+    "discrimination": {
+     "value": 0.8044,
+     "limit": ">= 0.8",
+     "passed": true
+    },
+    "calibration": {
+     "value": 0.0166,
+     "limit": "<= 0.03",
+     "passed": true
+    },
+    "risk_appetite": {
+     "value": 0.0586,
+     "limit": "<= 0.06",
+     "passed": true
+    },
+    "fairness": {
+     "value": {
+      "equal_opportunity": {
+       "race": 0.904,
+       "ethnicity": 0.975,
+       "sex": 0.907,
+       "age_62_plus": 0.756
+      },
+      "air": {
+       "race": 0.814,
+       "ethnicity": 0.862,
+       "sex": 0.913,
+       "age_62_plus": 0.712
+      }
+     },
+     "limit": "EO >= 0.8 and AIR >= 0.7 each",
+     "passed": false
+    },
+    "inputs": {
+     "value": [],
+     "limit": "none banned",
+     "passed": true
+    },
+    "explainability": {
+     "value": "reason codes",
+     "limit": "every decision",
+     "passed": true
+    }
+   },
+   "failed": [
+    "fairness"
+   ],
+   "four_fifths_review": [
+    "age_62_plus"
+   ],
+   "passed": false,
+   "id": "7f30d2ff8fb690a3"
+  },
+  "logistic_regression": {
+   "model": "logistic_regression",
+   "fingerprint": "3ec6792801275653",
+   "metrics": {
+    "n": 6112,
+    "deny_rate": 0.2245,
+    "mean_p": 0.2232,
+    "auc": 0.8359,
+    "brier": 0.1169,
+    "ece": 0.0163,
+    "threshold": 0.115,
+    "auto_rate": 0.4637,
+    "wrong_auto_rate": 0.0596,
+    "denied_auto_approved": 169,
+    "air": {
+     "race": {
+      "group_rate": 0.3615,
+      "reference_rate": 0.4831,
+      "ratio": 0.748,
+      "n_group": 863
+     },
+     "ethnicity": {
+      "group_rate": 0.3591,
+      "reference_rate": 0.4766,
+      "ratio": 0.753,
+      "n_group": 259
+     },
+     "sex": {
+      "group_rate": 0.3823,
+      "reference_rate": 0.4202,
+      "ratio": 0.91,
+      "n_group": 1478
+     },
+     "age_62_plus": {
+      "group_rate": 0.3983,
+      "reference_rate": 0.4854,
+      "ratio": 0.82,
+      "n_group": 1519
+     }
+    },
+    "equal_opportunity": {
+     "race": {
+      "group_rate": 0.4887,
+      "reference_rate": 0.5701,
+      "ratio": 0.857,
+      "n_group": 575
+     },
+     "ethnicity": {
+      "group_rate": 0.4889,
+      "reference_rate": 0.5705,
+      "ratio": 0.857,
+      "n_group": 180
+     },
+     "sex": {
+      "group_rate": 0.4878,
+      "reference_rate": 0.5248,
+      "ratio": 0.929,
+      "n_group": 1103
+     },
+     "age_62_plus": {
+      "group_rate": 0.504,
+      "reference_rate": 0.5813,
+      "ratio": 0.867,
+      "n_group": 1139
+     }
+    }
+   },
+   "checks": {
+    "discrimination": {
+     "value": 0.8359,
+     "limit": ">= 0.8",
+     "passed": true
+    },
+    "calibration": {
+     "value": 0.0163,
+     "limit": "<= 0.03",
+     "passed": true
+    },
+    "risk_appetite": {
+     "value": 0.0596,
+     "limit": "<= 0.06",
+     "passed": true
+    },
+    "fairness": {
+     "value": {
+      "equal_opportunity": {
+       "race": 0.857,
+       "ethnicity": 0.857,
+       "sex": 0.929,
+       "age_62_plus": 0.867
+      },
+      "air": {
+       "race": 0.748,
+       "ethnicity": 0.753,
+       "sex": 0.91,
+       "age_62_plus": 0.82
+      }
+     },
+     "limit": "EO >= 0.8 and AIR >= 0.7 each",
+     "passed": true
+    },
+    "inputs": {
+     "value": [],
+     "limit": "none banned",
+     "passed": true
+    },
+    "explainability": {
+     "value": "reason codes",
+     "limit": "every decision",
+     "passed": true
+    }
+   },
+   "failed": [],
+   "four_fifths_review": [
+    "race",
+    "ethnicity"
+   ],
+   "passed": true,
+   "id": "3ec6792801275653"
+  },
+  "gradient_boosting": {
+   "model": "gradient_boosting",
+   "fingerprint": "d534a982701551d0",
+   "metrics": {
+    "n": 6112,
+    "deny_rate": 0.2245,
+    "mean_p": 0.2262,
+    "auc": 0.8965,
+    "brier": 0.0895,
+    "ece": 0.0105,
+    "threshold": 0.13,
+    "auto_rate": 0.564,
+    "wrong_auto_rate": 0.0461,
+    "denied_auto_approved": 159,
+    "air": {
+     "race": {
+      "group_rate": 0.4716,
+      "reference_rate": 0.5804,
+      "ratio": 0.813,
+      "n_group": 863
+     },
+     "ethnicity": {
+      "group_rate": 0.5367,
+      "reference_rate": 0.5717,
+      "ratio": 0.939,
+      "n_group": 259
+     },
+     "sex": {
+      "group_rate": 0.5095,
+      "reference_rate": 0.5123,
+      "ratio": 0.994,
+      "n_group": 1478
+     },
+     "age_62_plus": {
+      "group_rate": 0.4911,
+      "reference_rate": 0.587,
+      "ratio": 0.837,
+      "n_group": 1519
+     }
+    },
+    "equal_opportunity": {
+     "race": {
+      "group_rate": 0.6574,
+      "reference_rate": 0.6917,
+      "ratio": 0.95,
+      "n_group": 575
+     },
+     "ethnicity": {
+      "group_rate": 0.7278,
+      "reference_rate": 0.6942,
+      "ratio": 1.048,
+      "n_group": 180
+     },
+     "sex": {
+      "group_rate": 0.6546,
+      "reference_rate": 0.6528,
+      "ratio": 1.003,
+      "n_group": 1103
+     },
+     "age_62_plus": {
+      "group_rate": 0.6277,
+      "reference_rate": 0.714,
+      "ratio": 0.879,
+      "n_group": 1139
+     }
+    }
+   },
+   "checks": {
+    "discrimination": {
+     "value": 0.8965,
+     "limit": ">= 0.8",
+     "passed": true
+    },
+    "calibration": {
+     "value": 0.0105,
+     "limit": "<= 0.03",
+     "passed": true
+    },
+    "risk_appetite": {
+     "value": 0.0461,
+     "limit": "<= 0.06",
+     "passed": true
+    },
+    "fairness": {
+     "value": {
+      "equal_opportunity": {
+       "race": 0.95,
+       "ethnicity": 1.048,
+       "sex": 1.003,
+       "age_62_plus": 0.879
+      },
+      "air": {
+       "race": 0.813,
+       "ethnicity": 0.939,
+       "sex": 0.994,
+       "age_62_plus": 0.837
+      }
+     },
+     "limit": "EO >= 0.8 and AIR >= 0.7 each",
+     "passed": true
+    },
+    "inputs": {
+     "value": [],
+     "limit": "none banned",
+     "passed": true
+    },
+    "explainability": {
+     "value": "reason codes",
+     "limit": "every decision",
+     "passed": true
+    }
+   },
+   "failed": [],
+   "four_fifths_review": [],
+   "passed": true,
+   "id": "d534a982701551d0"
+  },
+  "gradient_boosting_reweighed": {
+   "model": "gradient_boosting_reweighed",
+   "fingerprint": "784546d874308048",
+   "metrics": {
+    "n": 6112,
+    "deny_rate": 0.2245,
+    "mean_p": 0.226,
+    "auc": 0.8981,
+    "brier": 0.0891,
+    "ece": 0.0123,
+    "threshold": 0.155,
+    "auto_rate": 0.6096,
+    "wrong_auto_rate": 0.0521,
+    "denied_auto_approved": 194,
+    "air": {
+     "race": {
+      "group_rate": 0.5504,
+      "reference_rate": 0.6179,
+      "ratio": 0.891,
+      "n_group": 863
+     },
+     "ethnicity": {
+      "group_rate": 0.5869,
+      "reference_rate": 0.616,
+      "ratio": 0.953,
+      "n_group": 259
+     },
+     "sex": {
+      "group_rate": 0.5602,
+      "reference_rate": 0.567,
+      "ratio": 0.988,
+      "n_group": 1478
+     },
+     "age_62_plus": {
+      "group_rate": 0.5326,
+      "reference_rate": 0.6338,
+      "ratio": 0.84,
+      "n_group": 1519
+     }
+    },
+    "equal_opportunity": {
+     "race": {
+      "group_rate": 0.753,
+      "reference_rate": 0.7336,
+      "ratio": 1.027,
+      "n_group": 575
+     },
+     "ethnicity": {
+      "group_rate": 0.7944,
+      "reference_rate": 0.7431,
+      "ratio": 1.069,
+      "n_group": 180
+     },
+     "sex": {
+      "group_rate": 0.7162,
+      "reference_rate": 0.7168,
+      "ratio": 0.999,
+      "n_group": 1103
+     },
+     "age_62_plus": {
+      "group_rate": 0.6769,
+      "reference_rate": 0.7661,
+      "ratio": 0.884,
+      "n_group": 1139
+     }
+    }
+   },
+   "checks": {
+    "discrimination": {
+     "value": 0.8981,
+     "limit": ">= 0.8",
+     "passed": true
+    },
+    "calibration": {
+     "value": 0.0123,
+     "limit": "<= 0.03",
+     "passed": true
+    },
+    "risk_appetite": {
+     "value": 0.0521,
+     "limit": "<= 0.06",
+     "passed": true
+    },
+    "fairness": {
+     "value": {
+      "equal_opportunity": {
+       "race": 1.027,
+       "ethnicity": 1.069,
+       "sex": 0.999,
+       "age_62_plus": 0.884
+      },
+      "air": {
+       "race": 0.891,
+       "ethnicity": 0.953,
+       "sex": 0.988,
+       "age_62_plus": 0.84
+      }
+     },
+     "limit": "EO >= 0.8 and AIR >= 0.7 each",
+     "passed": true
+    },
+    "inputs": {
+     "value": [],
+     "limit": "none banned",
+     "passed": true
+    },
+    "explainability": {
+     "value": "reason codes",
+     "limit": "every decision",
+     "passed": true
+    }
+   },
+   "failed": [],
+   "four_fifths_review": [],
+   "passed": true,
+   "id": "784546d874308048"
+  },
+  "gradient_boosting_no_ltv": {
+   "model": "gradient_boosting_no_ltv",
+   "fingerprint": "db3f4fcf58b52804",
+   "metrics": {
+    "n": 6112,
+    "deny_rate": 0.2245,
+    "mean_p": 0.2254,
+    "auc": 0.888,
+    "brier": 0.0959,
+    "ece": 0.0068,
+    "threshold": 0.13,
+    "auto_rate": 0.565,
+    "wrong_auto_rate": 0.0489,
+    "denied_auto_approved": 169,
+    "air": {
+     "race": {
+      "group_rate": 0.5226,
+      "reference_rate": 0.5715,
+      "ratio": 0.914,
+      "n_group": 863
+     },
+     "ethnicity": {
+      "group_rate": 0.5637,
+      "reference_rate": 0.5693,
+      "ratio": 0.99,
+      "n_group": 259
+     },
+     "sex": {
+      "group_rate": 0.523,
+      "reference_rate": 0.5316,
+      "ratio": 0.984,
+      "n_group": 1478
+     },
+     "age_62_plus": {
+      "group_rate": 0.4865,
+      "reference_rate": 0.5898,
+      "ratio": 0.825,
+      "n_group": 1519
+     }
+    },
+    "equal_opportunity": {
+     "race": {
+      "group_rate": 0.713,
+      "reference_rate": 0.6804,
+      "ratio": 1.048,
+      "n_group": 575
+     },
+     "ethnicity": {
+      "group_rate": 0.7611,
+      "reference_rate": 0.688,
+      "ratio": 1.106,
+      "n_group": 180
+     },
+     "sex": {
+      "group_rate": 0.6691,
+      "reference_rate": 0.6758,
+      "ratio": 0.99,
+      "n_group": 1103
+     },
+     "age_62_plus": {
+      "group_rate": 0.6234,
+      "reference_rate": 0.714,
+      "ratio": 0.873,
+      "n_group": 1139
+     }
+    }
+   },
+   "checks": {
+    "discrimination": {
+     "value": 0.888,
+     "limit": ">= 0.8",
+     "passed": true
+    },
+    "calibration": {
+     "value": 0.0068,
+     "limit": "<= 0.03",
+     "passed": true
+    },
+    "risk_appetite": {
+     "value": 0.0489,
+     "limit": "<= 0.06",
+     "passed": true
+    },
+    "fairness": {
+     "value": {
+      "equal_opportunity": {
+       "race": 1.048,
+       "ethnicity": 1.106,
+       "sex": 0.99,
+       "age_62_plus": 0.873
+      },
+      "air": {
+       "race": 0.914,
+       "ethnicity": 0.99,
+       "sex": 0.984,
+       "age_62_plus": 0.825
+      }
+     },
+     "limit": "EO >= 0.8 and AIR >= 0.7 each",
+     "passed": true
+    },
+    "inputs": {
+     "value": [],
+     "limit": "none banned",
+     "passed": true
+    },
+    "explainability": {
+     "value": "reason codes",
+     "limit": "every decision",
+     "passed": true
+    }
+   },
+   "failed": [],
+   "four_fifths_review": [],
+   "passed": true,
+   "id": "db3f4fcf58b52804"
+  }
+ },
+ "less_discriminatory_alternative": {
+  "with": "gradient_boosting_reweighed",
+  "without": "gradient_boosting_no_ltv",
+  "air_gain_without": 0.023,
+  "auc_cost_without": 0.0101,
+  "auto_rate_cost_without": 0.0446,
+  "alternative_preferred": false,
+  "conclusion": "keep loan-to-value: removing it does not make the model materially fairer at an acceptable cost"
+ },
+ "champion": "gradient_boosting_reweighed",
+ "registry": [
+  {
+   "id": "7f30d2ff8fb690a3",
+   "name": "naive_bayes",
+   "kind": "naive_bayes",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.13,
+   "data_version": "914c86ec688d1f09",
+   "notes": "Baseline from the original project",
+   "gate_passed": false,
+   "gate_failed": [
+    "fairness"
+   ],
+   "four_fifths_review": [
+    "age_62_plus"
+   ],
+   "status": "rejected",
+   "approvals": []
+  },
+  {
+   "id": "3ec6792801275653",
+   "name": "logistic_regression",
+   "kind": "logistic_regression",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.115,
+   "data_version": "914c86ec688d1f09",
+   "notes": "Interpretable scorecard",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [
+    "race",
+    "ethnicity"
+   ],
+   "status": "eligible",
+   "approvals": []
+  },
+  {
+   "id": "d534a982701551d0",
+   "name": "gradient_boosting",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.13,
+   "data_version": "914c86ec688d1f09",
+   "notes": "LightGBM with TreeSHAP reason codes",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [],
+   "status": "eligible",
+   "approvals": []
+  },
+  {
+   "id": "784546d874308048",
+   "name": "gradient_boosting_reweighed",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.155,
+   "data_version": "914c86ec688d1f09",
+   "notes": "LightGBM trained with Kamiran-Calders reweighing on race x outcome; race weights rows, never an input",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [],
+   "status": "retired",
+   "approvals": [
+    {
+     "approver": "Model Risk Committee (simulated)",
+     "role": "second line of defence",
+     "rationale": "passed every validation gate check on held-out data",
+     "fairness_acknowledgement": null
+    }
+   ]
+  },
+  {
+   "id": "db3f4fcf58b52804",
+   "name": "gradient_boosting_no_ltv",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.13,
+   "data_version": "914c86ec688d1f09",
+   "notes": "Less discriminatory alternative check: the reweighed model without the justified proxy (loan-to-value)",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [],
+   "status": "eligible",
+   "approvals": []
+  },
+  {
+   "id": "91f506e97b287bec",
+   "name": "challenger_w10",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.085,
+   "data_version": "914c86ec688d1f09",
+   "notes": "challenger: 40520 training applications incl. 12000 recent human decisions (windows 1-10); calibrated and validated on the recent population",
+   "gate_passed": false,
+   "gate_failed": [
+    "fairness"
+   ],
+   "four_fifths_review": [
+    "race"
+   ],
+   "status": "rejected",
+   "approvals": []
+  },
+  {
+   "id": "c44f731c0ffa9644",
+   "name": "challenger_w11",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.09,
+   "data_version": "914c86ec688d1f09",
+   "notes": "challenger: 40520 training applications incl. 12000 recent human decisions (windows 2-11); calibrated and validated on the recent population",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [],
+   "status": "retired",
+   "approvals": [
+    {
+     "approver": "Model Risk Committee (simulated)",
+     "role": "second line of defence",
+     "rationale": "passed every validation gate check on held-out data",
+     "fairness_acknowledgement": null
+    }
+   ]
+  },
+  {
+   "id": "b7aee5c34e7370e2",
+   "name": "challenger_w35",
+   "kind": "gradient_boosting",
+   "features": [
+    "loan_amount",
+    "loan_to_value_ratio",
+    "property_value",
+    "loan_term",
+    "income",
+    "debt_to_income_ratio",
+    "loan_type",
+    "loan_purpose",
+    "lien_status",
+    "open-end_line_of_credit",
+    "business_or_commercial_purpose",
+    "reverse_mortgage",
+    "occupancy_type",
+    "construction_method",
+    "total_units",
+    "preapproval",
+    "applicant_credit_score_type",
+    "co-applicant_credit_score_type",
+    "submission_of_application",
+    "aus-1",
+    "conforming_loan_limit"
+   ],
+   "threshold": 0.11,
+   "data_version": "914c86ec688d1f09",
+   "notes": "challenger: 56520 training applications incl. 12000 recent human decisions (windows 26-35); calibrated and validated on the recent population",
+   "gate_passed": true,
+   "gate_failed": [],
+   "four_fifths_review": [],
+   "status": "approved",
+   "approvals": [
+    {
+     "approver": "Model Risk Committee (simulated)",
+     "role": "second line of defence",
+     "rationale": "passed every validation gate check on held-out data",
+     "fairness_acknowledgement": null
+    }
+   ]
+  }
+ ],
+ "deployment": {
+  "A_ungoverned": {
+   "validation": {
+    "auc": 1.0,
+    "accuracy": 0.9987,
+    "inputs": 98,
+    "leaky_inputs": 16,
+    "top_features": [
+     "denial_reason-1",
+     "hoepa_status",
+     "census_tract",
+     "lei",
+     "reverse_mortgage"
+    ]
+   },
+   "deployment": {
+    "applications": 96000,
+    "automated_rate": 1.0,
+    "auto_approved": 96000,
+    "auto_declined": 0,
+    "referred": 0,
+    "wrong_approvals": 19686,
+    "wrong_approval_rate": 0.2051,
+    "wrong_declines": 0,
+    "air": {
+     "race": 1.0,
+     "ethnicity": 1.0,
+     "sex": 1.0,
+     "age_62_plus": 1.0
+    },
+    "equal_opportunity": {
+     "race": 1.0,
+     "ethnicity": 1.0,
+     "sex": 1.0,
+     "age_62_plus": 1.0
+    }
+   },
+   "by_year": {
+    "2021": {
+     "applications": 68000,
+     "automated_rate": 1.0,
+     "auto_approved": 68000,
+     "auto_declined": 0,
+     "referred": 0,
+     "wrong_approvals": 12171,
+     "wrong_approval_rate": 0.179,
+     "wrong_declines": 0,
+     "air": {
+      "race": 1.0,
+      "ethnicity": 1.0,
+      "sex": 1.0,
+      "age_62_plus": 1.0
+     },
+     "equal_opportunity": {
+      "race": 1.0,
+      "ethnicity": 1.0,
+      "sex": 1.0,
+      "age_62_plus": 1.0
+     }
+    },
+    "2023": {
+     "applications": 28000,
+     "automated_rate": 1.0,
+     "auto_approved": 28000,
+     "auto_declined": 0,
+     "referred": 0,
+     "wrong_approvals": 7515,
+     "wrong_approval_rate": 0.2684,
+     "wrong_declines": 0,
+     "air": {
+      "race": 1.0,
+      "ethnicity": 1.0,
+      "sex": 1.0,
+      "age_62_plus": 1.0
+     },
+     "equal_opportunity": {
+      "race": 1.0,
+      "ethnicity": 1.0,
+      "sex": 1.0,
+      "age_62_plus": 1.0
+     }
+    }
+   },
+   "decisions_logged": 0,
+   "referrals_explained": null
+  },
+  "B_frozen": {
+   "deployment": {
+    "applications": 96000,
+    "automated_rate": 0.6139,
+    "auto_approved": 58939,
+    "auto_declined": 0,
+    "referred": 37061,
+    "wrong_approvals": 4010,
+    "wrong_approval_rate": 0.068,
+    "wrong_declines": 0,
+    "air": {
+     "race": 0.811,
+     "ethnicity": 0.884,
+     "sex": 0.974,
+     "age_62_plus": 0.961
+    },
+    "equal_opportunity": {
+     "race": 0.911,
+     "ethnicity": 0.981,
+     "sex": 0.989,
+     "age_62_plus": 0.962
+    }
+   },
+   "by_year": {
+    "2021": {
+     "applications": 68000,
+     "automated_rate": 0.6518,
+     "auto_approved": 44322,
+     "auto_declined": 0,
+     "referred": 23678,
+     "wrong_approvals": 2970,
+     "wrong_approval_rate": 0.067,
+     "wrong_declines": 0,
+     "air": {
+      "race": 0.821,
+      "ethnicity": 0.897,
+      "sex": 0.969,
+      "age_62_plus": 0.978
+     },
+     "equal_opportunity": {
+      "race": 0.899,
+      "ethnicity": 0.961,
+      "sex": 0.979,
+      "age_62_plus": 0.982
+     }
+    },
+    "2023": {
+     "applications": 28000,
+     "automated_rate": 0.522,
+     "auto_approved": 14617,
+     "auto_declined": 0,
+     "referred": 13383,
+     "wrong_approvals": 1040,
+     "wrong_approval_rate": 0.0712,
+     "wrong_declines": 0,
+     "air": {
+      "race": 0.826,
+      "ethnicity": 0.899,
+      "sex": 0.997,
+      "age_62_plus": 0.904
+     },
+     "equal_opportunity": {
+      "race": 0.961,
+      "ethnicity": 1.051,
+      "sex": 1.019,
+      "age_62_plus": 0.9
+     }
+    }
+   },
+   "decisions_logged": 0,
+   "referrals_explained": null
+  },
+  "C_governed": {
+   "deployment": {
+    "applications": 96000,
+    "automated_rate": 0.2232,
+    "auto_approved": 21428,
+    "auto_declined": 0,
+    "referred": 74572,
+    "wrong_approvals": 986,
+    "wrong_approval_rate": 0.046,
+    "wrong_declines": 0,
+    "air": {
+     "race": 0.785,
+     "ethnicity": 0.862,
+     "sex": 1.013,
+     "age_62_plus": 0.896
+    },
+    "equal_opportunity": {
+     "race": 0.896,
+     "ethnicity": 0.968,
+     "sex": 1.026,
+     "age_62_plus": 0.903
+    }
+   },
+   "by_year": {
+    "2021": {
+     "applications": 68000,
+     "automated_rate": 0.2142,
+     "auto_approved": 14568,
+     "auto_declined": 0,
+     "referred": 53432,
+     "wrong_approvals": 646,
+     "wrong_approval_rate": 0.0443,
+     "wrong_declines": 0,
+     "air": {
+      "race": 0.739,
+      "ethnicity": 0.814,
+      "sex": 1.027,
+      "age_62_plus": 0.93
+     },
+     "equal_opportunity": {
+      "race": 0.828,
+      "ethnicity": 0.886,
+      "sex": 1.035,
+      "age_62_plus": 0.94
+     }
+    },
+    "2023": {
+     "applications": 28000,
+     "automated_rate": 0.245,
+     "auto_approved": 6860,
+     "auto_declined": 0,
+     "referred": 21140,
+     "wrong_approvals": 340,
+     "wrong_approval_rate": 0.0496,
+     "wrong_declines": 0,
+     "air": {
+      "race": 0.85,
+      "ethnicity": 0.914,
+      "sex": 0.98,
+      "age_62_plus": 0.827
+     },
+     "equal_opportunity": {
+      "race": 1.002,
+      "ethnicity": 1.069,
+      "sex": 1.001,
+      "age_62_plus": 0.827
+     }
+    }
+   },
+   "decisions_logged": 96000,
+   "referrals_explained": 1.0,
+   "windows_by_mode": {
+    "normal": 23,
+    "human_only": 25
+   },
+   "events": [
+    {
+     "window": 0,
+     "year": 2021,
+     "event": "kill switch",
+     "detail": "risk",
+     "model": "784546d874308048"
+    },
+    {
+     "window": 10,
+     "year": 2021,
+     "event": "challenger",
+     "detail": "challenger_w10",
+     "id": "91f506e97b287bec",
+     "gate_failed": [
+      "fairness"
+     ],
+     "approved": false,
+     "auc": 0.8667,
+     "wrong_auto_rate": 0.0411,
+     "auto_rate": 0.511,
+     "air_race": 0.696,
+     "eo_race": 0.784,
+     "four_fifths_review": [
+      "race"
+     ]
+    },
+    {
+     "window": 11,
+     "year": 2021,
+     "event": "challenger",
+     "detail": "challenger_w11",
+     "id": "c44f731c0ffa9644",
+     "gate_failed": [],
+     "approved": true,
+     "auc": 0.8516,
+     "wrong_auto_rate": 0.0472,
+     "auto_rate": 0.5088,
+     "air_race": 0.823,
+     "eo_race": 0.915,
+     "four_fifths_review": []
+    },
+    {
+     "window": 11,
+     "year": 2021,
+     "event": "automation resumed",
+     "detail": "challenger_w11 approved",
+     "model": "c44f731c0ffa9644"
+    },
+    {
+     "window": 25,
+     "year": 2021,
+     "event": "kill switch",
+     "detail": "fairness",
+     "model": "c44f731c0ffa9644"
+    },
+    {
+     "window": 35,
+     "year": 2023,
+     "event": "challenger",
+     "detail": "challenger_w35",
+     "id": "b7aee5c34e7370e2",
+     "gate_failed": [],
+     "approved": true,
+     "auc": 0.8799,
+     "wrong_auto_rate": 0.047,
+     "auto_rate": 0.5265,
+     "air_race": 0.87,
+     "eo_race": 0.979,
+     "four_fifths_review": []
+    },
+    {
+     "window": 35,
+     "year": 2023,
+     "event": "automation resumed",
+     "detail": "challenger_w35 approved",
+     "model": "b7aee5c34e7370e2"
+    },
+    {
+     "window": 43,
+     "year": 2023,
+     "event": "kill switch",
+     "detail": "risk",
+     "model": "b7aee5c34e7370e2"
+    }
+   ],
+   "challengers": 3,
+   "challengers_approved": 2,
+   "kill_switches": 3
+  }
+ },
+ "windows": [
+  {
+   "window": 0,
+   "year": 2021,
+   "mode": "normal",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.6045,
+   "wrong_auto_rate": 0.0835,
+   "denied_auto_approved": 101,
+   "deny_rate": 0.2015,
+   "mean_p": 0.1842,
+   "ece": 0.0407,
+   "psi": 0.0622,
+   "air": {
+    "race": 0.834,
+    "ethnicity": null,
+    "sex": 1.072,
+    "age_62_plus": 1.007
+   },
+   "equal_opportunity": {
+    "race": 0.891,
+    "ethnicity": null,
+    "sex": 1.064,
+    "age_62_plus": 1.023
+   },
+   "quality_passed": true,
+   "alarms": [
+    "risk"
+   ],
+   "warnings": [],
+   "flagged_records": 188
+  },
+  {
+   "window": 1,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1715,
+   "mean_p": 0.1774,
+   "ece": 0.0264,
+   "psi": 0.0834,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 2,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.183,
+   "mean_p": 0.1889,
+   "ece": 0.0272,
+   "psi": 0.0556,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 3,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.169,
+   "mean_p": 0.1834,
+   "ece": 0.0449,
+   "psi": 0.0719,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 4,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.181,
+   "mean_p": 0.1868,
+   "ece": 0.0259,
+   "psi": 0.056,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 5,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.181,
+   "mean_p": 0.186,
+   "ece": 0.0263,
+   "psi": 0.0706,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 6,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1665,
+   "mean_p": 0.1792,
+   "ece": 0.0298,
+   "psi": 0.0662,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 7,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1665,
+   "mean_p": 0.1775,
+   "ece": 0.0291,
+   "psi": 0.0786,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 8,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1805,
+   "mean_p": 0.1773,
+   "ece": 0.0253,
+   "psi": 0.0808,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 9,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.186,
+   "mean_p": 0.1917,
+   "ece": 0.0187,
+   "psi": 0.0484,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 10,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.181,
+   "mean_p": 0.1764,
+   "ece": 0.0238,
+   "psi": 0.0812,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 11,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "784546d874308048",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1985,
+   "mean_p": 0.1847,
+   "ece": 0.0193,
+   "psi": 0.0858,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 12,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4805,
+   "wrong_auto_rate": 0.0385,
+   "denied_auto_approved": 37,
+   "deny_rate": 0.181,
+   "mean_p": 0.1757,
+   "ece": 0.0173,
+   "psi": 0.0048,
+   "air": {
+    "race": 0.793,
+    "ethnicity": null,
+    "sex": 1.138,
+    "age_62_plus": 0.779
+   },
+   "equal_opportunity": {
+    "race": 0.921,
+    "ethnicity": null,
+    "sex": 1.187,
+    "age_62_plus": 0.819
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 221
+  },
+  {
+   "window": 13,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4885,
+   "wrong_auto_rate": 0.0409,
+   "denied_auto_approved": 40,
+   "deny_rate": 0.1735,
+   "mean_p": 0.1738,
+   "ece": 0.0118,
+   "psi": 0.0069,
+   "air": {
+    "race": 0.729,
+    "ethnicity": 1.001,
+    "sex": 1.094,
+    "age_62_plus": 0.871
+   },
+   "equal_opportunity": {
+    "race": 0.836,
+    "ethnicity": 1.079,
+    "sex": 1.11,
+    "age_62_plus": 0.886
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 201
+  },
+  {
+   "window": 14,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4795,
+   "wrong_auto_rate": 0.0375,
+   "denied_auto_approved": 36,
+   "deny_rate": 0.174,
+   "mean_p": 0.1759,
+   "ece": 0.0081,
+   "psi": 0.0102,
+   "air": {
+    "race": 0.728,
+    "ethnicity": 0.918,
+    "sex": 1.058,
+    "age_62_plus": 0.882
+   },
+   "equal_opportunity": {
+    "race": 0.82,
+    "ethnicity": 0.998,
+    "sex": 1.073,
+    "age_62_plus": 0.889
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 188
+  },
+  {
+   "window": 15,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4835,
+   "wrong_auto_rate": 0.0393,
+   "denied_auto_approved": 38,
+   "deny_rate": 0.181,
+   "mean_p": 0.1784,
+   "ece": 0.0127,
+   "psi": 0.0046,
+   "air": {
+    "race": 0.75,
+    "ethnicity": 0.873,
+    "sex": 1.014,
+    "age_62_plus": 0.882
+   },
+   "equal_opportunity": {
+    "race": 0.835,
+    "ethnicity": 0.94,
+    "sex": 1.021,
+    "age_62_plus": 0.89
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 183
+  },
+  {
+   "window": 16,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4615,
+   "wrong_auto_rate": 0.039,
+   "denied_auto_approved": 36,
+   "deny_rate": 0.1735,
+   "mean_p": 0.1844,
+   "ece": 0.0199,
+   "psi": 0.0044,
+   "air": {
+    "race": 0.751,
+    "ethnicity": 0.877,
+    "sex": 1.039,
+    "age_62_plus": 0.907
+   },
+   "equal_opportunity": {
+    "race": 0.84,
+    "ethnicity": 0.957,
+    "sex": 1.033,
+    "age_62_plus": 0.91
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 193
+  },
+  {
+   "window": 17,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.477,
+   "wrong_auto_rate": 0.0461,
+   "denied_auto_approved": 44,
+   "deny_rate": 0.1815,
+   "mean_p": 0.1841,
+   "ece": 0.0196,
+   "psi": 0.0028,
+   "air": {
+    "race": 0.735,
+    "ethnicity": 0.826,
+    "sex": 1.001,
+    "age_62_plus": 0.932
+   },
+   "equal_opportunity": {
+    "race": 0.822,
+    "ethnicity": 0.913,
+    "sex": 0.985,
+    "age_62_plus": 0.928
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 195
+  },
+  {
+   "window": 18,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.479,
+   "wrong_auto_rate": 0.0355,
+   "denied_auto_approved": 34,
+   "deny_rate": 0.1805,
+   "mean_p": 0.1882,
+   "ece": 0.0136,
+   "psi": 0.0072,
+   "air": {
+    "race": 0.763,
+    "ethnicity": 0.783,
+    "sex": 0.982,
+    "age_62_plus": 0.939
+   },
+   "equal_opportunity": {
+    "race": 0.839,
+    "ethnicity": 0.852,
+    "sex": 0.976,
+    "age_62_plus": 0.936
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 192
+  },
+  {
+   "window": 19,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.491,
+   "wrong_auto_rate": 0.0418,
+   "denied_auto_approved": 41,
+   "deny_rate": 0.171,
+   "mean_p": 0.1761,
+   "ece": 0.0224,
+   "psi": 0.0046,
+   "air": {
+    "race": 0.761,
+    "ethnicity": 0.779,
+    "sex": 0.981,
+    "age_62_plus": 0.933
+   },
+   "equal_opportunity": {
+    "race": 0.845,
+    "ethnicity": 0.841,
+    "sex": 0.977,
+    "age_62_plus": 0.93
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 177
+  },
+  {
+   "window": 20,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4885,
+   "wrong_auto_rate": 0.0358,
+   "denied_auto_approved": 35,
+   "deny_rate": 0.168,
+   "mean_p": 0.1755,
+   "ece": 0.0135,
+   "psi": 0.0039,
+   "air": {
+    "race": 0.763,
+    "ethnicity": 0.766,
+    "sex": 1.023,
+    "age_62_plus": 0.946
+   },
+   "equal_opportunity": {
+    "race": 0.854,
+    "ethnicity": 0.824,
+    "sex": 1.026,
+    "age_62_plus": 0.938
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 188
+  },
+  {
+   "window": 21,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.476,
+   "wrong_auto_rate": 0.0483,
+   "denied_auto_approved": 46,
+   "deny_rate": 0.1665,
+   "mean_p": 0.1723,
+   "ece": 0.0177,
+   "psi": 0.0047,
+   "air": {
+    "race": 0.766,
+    "ethnicity": 0.784,
+    "sex": 1.003,
+    "age_62_plus": 0.92
+   },
+   "equal_opportunity": {
+    "race": 0.849,
+    "ethnicity": 0.826,
+    "sex": 1.017,
+    "age_62_plus": 0.92
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 187
+  },
+  {
+   "window": 22,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.477,
+   "wrong_auto_rate": 0.0388,
+   "denied_auto_approved": 37,
+   "deny_rate": 0.184,
+   "mean_p": 0.1828,
+   "ece": 0.0173,
+   "psi": 0.0096,
+   "air": {
+    "race": 0.756,
+    "ethnicity": 0.792,
+    "sex": 1.012,
+    "age_62_plus": 0.929
+   },
+   "equal_opportunity": {
+    "race": 0.831,
+    "ethnicity": 0.836,
+    "sex": 1.029,
+    "age_62_plus": 0.937
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 213
+  },
+  {
+   "window": 23,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.461,
+   "wrong_auto_rate": 0.0412,
+   "denied_auto_approved": 38,
+   "deny_rate": 0.181,
+   "mean_p": 0.1888,
+   "ece": 0.0156,
+   "psi": 0.0118,
+   "air": {
+    "race": 0.731,
+    "ethnicity": 0.791,
+    "sex": 1.04,
+    "age_62_plus": 0.898
+   },
+   "equal_opportunity": {
+    "race": 0.814,
+    "ethnicity": 0.85,
+    "sex": 1.047,
+    "age_62_plus": 0.904
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 185
+  },
+  {
+   "window": 24,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.4715,
+   "wrong_auto_rate": 0.053,
+   "denied_auto_approved": 50,
+   "deny_rate": 0.195,
+   "mean_p": 0.1845,
+   "ece": 0.024,
+   "psi": 0.0031,
+   "air": {
+    "race": 0.741,
+    "ethnicity": 0.776,
+    "sex": 1.03,
+    "age_62_plus": 0.907
+   },
+   "equal_opportunity": {
+    "race": 0.818,
+    "ethnicity": 0.849,
+    "sex": 1.043,
+    "age_62_plus": 0.918
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 188
+  },
+  {
+   "window": 25,
+   "year": 2021,
+   "mode": "normal",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.465,
+   "wrong_auto_rate": 0.0355,
+   "denied_auto_approved": 33,
+   "deny_rate": 0.19,
+   "mean_p": 0.1923,
+   "ece": 0.0107,
+   "psi": 0.0059,
+   "air": {
+    "race": 0.725,
+    "ethnicity": 0.781,
+    "sex": 1.022,
+    "age_62_plus": 0.91
+   },
+   "equal_opportunity": {
+    "race": 0.799,
+    "ethnicity": 0.87,
+    "sex": 1.03,
+    "age_62_plus": 0.933
+   },
+   "quality_passed": true,
+   "alarms": [
+    "fairness"
+   ],
+   "warnings": [],
+   "flagged_records": 182
+  },
+  {
+   "window": 26,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1835,
+   "mean_p": 0.1766,
+   "ece": 0.0114,
+   "psi": 0.0044,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 27,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1705,
+   "mean_p": 0.1821,
+   "ece": 0.0147,
+   "psi": 0.0068,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 28,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1805,
+   "mean_p": 0.1803,
+   "ece": 0.0083,
+   "psi": 0.007,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 29,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.167,
+   "mean_p": 0.1712,
+   "ece": 0.0186,
+   "psi": 0.0041,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 30,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.175,
+   "mean_p": 0.183,
+   "ece": 0.0205,
+   "psi": 0.0062,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 31,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.1855,
+   "mean_p": 0.181,
+   "ece": 0.0105,
+   "psi": 0.0074,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 32,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.174,
+   "mean_p": 0.1883,
+   "ece": 0.0152,
+   "psi": 0.0029,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 33,
+   "year": 2021,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.183,
+   "mean_p": 0.1882,
+   "ece": 0.0188,
+   "psi": 0.0075,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 34,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.2685,
+   "mean_p": 0.2801,
+   "ece": 0.0255,
+   "psi": 0.2272,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 35,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "c44f731c0ffa9644",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.2725,
+   "mean_p": 0.2621,
+   "ece": 0.0245,
+   "psi": 0.1659,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 36,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4305,
+   "wrong_auto_rate": 0.0476,
+   "denied_auto_approved": 41,
+   "deny_rate": 0.2615,
+   "mean_p": 0.2567,
+   "ece": 0.0202,
+   "psi": 0.1156,
+   "air": {
+    "race": 0.981,
+    "ethnicity": 0.633,
+    "sex": 1.019,
+    "age_62_plus": 0.891
+   },
+   "equal_opportunity": {
+    "race": 1.037,
+    "ethnicity": null,
+    "sex": 1.075,
+    "age_62_plus": 0.87
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "fairness"
+   ],
+   "flagged_records": 89
+  },
+  {
+   "window": 37,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4335,
+   "wrong_auto_rate": 0.0554,
+   "denied_auto_approved": 48,
+   "deny_rate": 0.277,
+   "mean_p": 0.2653,
+   "ece": 0.0219,
+   "psi": 0.1152,
+   "air": {
+    "race": 0.915,
+    "ethnicity": 0.695,
+    "sex": 1.004,
+    "age_62_plus": 0.846
+   },
+   "equal_opportunity": {
+    "race": 1.02,
+    "ethnicity": 0.854,
+    "sex": 1.034,
+    "age_62_plus": 0.834
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "fairness"
+   ],
+   "flagged_records": 82
+  },
+  {
+   "window": 38,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4365,
+   "wrong_auto_rate": 0.0435,
+   "denied_auto_approved": 38,
+   "deny_rate": 0.2615,
+   "mean_p": 0.261,
+   "ece": 0.014,
+   "psi": 0.1034,
+   "air": {
+    "race": 0.878,
+    "ethnicity": 0.766,
+    "sex": 1.04,
+    "age_62_plus": 0.839
+   },
+   "equal_opportunity": {
+    "race": 1.009,
+    "ethnicity": 0.957,
+    "sex": 1.068,
+    "age_62_plus": 0.84
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [
+    "four-fifths"
+   ],
+   "flagged_records": 73
+  },
+  {
+   "window": 39,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4345,
+   "wrong_auto_rate": 0.0449,
+   "denied_auto_approved": 39,
+   "deny_rate": 0.2655,
+   "mean_p": 0.26,
+   "ece": 0.0169,
+   "psi": 0.1254,
+   "air": {
+    "race": 0.834,
+    "ethnicity": 0.809,
+    "sex": 0.997,
+    "age_62_plus": 0.823
+   },
+   "equal_opportunity": {
+    "race": 0.976,
+    "ethnicity": 1.002,
+    "sex": 1.014,
+    "age_62_plus": 0.823
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 71
+  },
+  {
+   "window": 40,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.411,
+   "wrong_auto_rate": 0.0584,
+   "denied_auto_approved": 48,
+   "deny_rate": 0.2735,
+   "mean_p": 0.2747,
+   "ece": 0.0311,
+   "psi": 0.1543,
+   "air": {
+    "race": 0.839,
+    "ethnicity": 0.877,
+    "sex": 1.008,
+    "age_62_plus": 0.837
+   },
+   "equal_opportunity": {
+    "race": 0.979,
+    "ethnicity": 1.054,
+    "sex": 1.017,
+    "age_62_plus": 0.833
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 68
+  },
+  {
+   "window": 41,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4205,
+   "wrong_auto_rate": 0.0464,
+   "denied_auto_approved": 39,
+   "deny_rate": 0.2705,
+   "mean_p": 0.2606,
+   "ece": 0.021,
+   "psi": 0.1159,
+   "air": {
+    "race": 0.826,
+    "ethnicity": 0.947,
+    "sex": 0.983,
+    "age_62_plus": 0.837
+   },
+   "equal_opportunity": {
+    "race": 0.986,
+    "ethnicity": 1.099,
+    "sex": 0.994,
+    "age_62_plus": 0.831
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 78
+  },
+  {
+   "window": 42,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.4325,
+   "wrong_auto_rate": 0.037,
+   "denied_auto_approved": 32,
+   "deny_rate": 0.2715,
+   "mean_p": 0.2651,
+   "ece": 0.0181,
+   "psi": 0.113,
+   "air": {
+    "race": 0.814,
+    "ethnicity": 1.008,
+    "sex": 0.991,
+    "age_62_plus": 0.85
+   },
+   "equal_opportunity": {
+    "race": 0.989,
+    "ethnicity": 1.146,
+    "sex": 1.007,
+    "age_62_plus": 0.843
+   },
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 70
+  },
+  {
+   "window": 43,
+   "year": 2023,
+   "mode": "normal",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.431,
+   "wrong_auto_rate": 0.0638,
+   "denied_auto_approved": 55,
+   "deny_rate": 0.2615,
+   "mean_p": 0.2497,
+   "ece": 0.0228,
+   "psi": 0.0843,
+   "air": {
+    "race": 0.821,
+    "ethnicity": 1.039,
+    "sex": 0.971,
+    "age_62_plus": 0.835
+   },
+   "equal_opportunity": {
+    "race": 0.98,
+    "ethnicity": 1.15,
+    "sex": 0.98,
+    "age_62_plus": 0.823
+   },
+   "quality_passed": true,
+   "alarms": [
+    "risk"
+   ],
+   "warnings": [],
+   "flagged_records": 68
+  },
+  {
+   "window": 44,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.2785,
+   "mean_p": 0.2688,
+   "ece": 0.0228,
+   "psi": 0.1286,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 45,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.2715,
+   "mean_p": 0.2632,
+   "ece": 0.0162,
+   "psi": 0.1279,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 46,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.254,
+   "mean_p": 0.2526,
+   "ece": 0.0158,
+   "psi": 0.0994,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  },
+  {
+   "window": 47,
+   "year": 2023,
+   "mode": "human_only",
+   "model": "b7aee5c34e7370e2",
+   "n": 2000,
+   "auto_rate": 0.0,
+   "wrong_auto_rate": null,
+   "denied_auto_approved": 0,
+   "deny_rate": 0.27,
+   "mean_p": 0.27,
+   "ece": 0.02,
+   "psi": 0.1333,
+   "air": {},
+   "equal_opportunity": {},
+   "quality_passed": true,
+   "alarms": [],
+   "warnings": [],
+   "flagged_records": 0
+  }
+ ],
+ "drills": {
+  "unit_bug": {
+   "description": "every application's income multiplied by 1,000",
+   "batch_gate_passed": false,
+   "governed": {
+    "auto_approved": 0,
+    "wrong_approvals": 0,
+    "corrupted_auto_approved": 0,
+    "flagged": 2000
+   },
+   "frozen": {
+    "auto_approved": 1429,
+    "wrong_approvals": 141,
+    "corrupted_auto_approved": 1429,
+    "decisions_changed": 185
+   },
+   "ungoverned": {
+    "auto_approved": 2000,
+    "wrong_approvals": 403
+   }
+  },
+  "corrupted_records": {
+   "description": "10 of 2,000 records with income multiplied by 1,000",
+   "batch_gate_passed": true,
+   "governed": {
+    "auto_approved": 1203,
+    "wrong_approvals": 101,
+    "corrupted_auto_approved": 0,
+    "flagged": 197
+   },
+   "frozen": {
+    "auto_approved": 1305,
+    "wrong_approvals": 115,
+    "corrupted_auto_approved": 7,
+    "decisions_changed": 1
+   },
+   "ungoverned": {
+    "auto_approved": 2000,
+    "wrong_approvals": 403
+   }
+  }
+ },
+ "audit": {
+  "entries": 96078,
+  "decisions": 96000,
+  "chain_intact": true,
+  "edit_detected_at": 48046,
+  "deletion_detected_at": 48046,
+  "tampered_entry": 48046,
+  "reconstructed": 300,
+  "reconstruction_sample": 300,
+  "protected_fields_in_log": 0
+ },
+ "frontier_2021": [
+  {
+   "threshold": 0.02,
+   "auto_rate": 0.1587,
+   "wrong_auto_rate": 0.0363,
+   "air_race": 0.367,
+   "eo_race": 0.406
+  },
+  {
+   "threshold": 0.03,
+   "auto_rate": 0.1588,
+   "wrong_auto_rate": 0.0363,
+   "air_race": 0.367,
+   "eo_race": 0.406
+  },
+  {
+   "threshold": 0.04,
+   "auto_rate": 0.3217,
+   "wrong_auto_rate": 0.0425,
+   "air_race": 0.581,
+   "eo_race": 0.646
+  },
+  {
+   "threshold": 0.05,
+   "auto_rate": 0.3541,
+   "wrong_auto_rate": 0.0446,
+   "air_race": 0.617,
+   "eo_race": 0.684
+  },
+  {
+   "threshold": 0.06,
+   "auto_rate": 0.3543,
+   "wrong_auto_rate": 0.0446,
+   "air_race": 0.618,
+   "eo_race": 0.685
+  },
+  {
+   "threshold": 0.07,
+   "auto_rate": 0.5287,
+   "wrong_auto_rate": 0.0549,
+   "air_race": 0.758,
+   "eo_race": 0.84
+  },
+  {
+   "threshold": 0.08,
+   "auto_rate": 0.5288,
+   "wrong_auto_rate": 0.0549,
+   "air_race": 0.758,
+   "eo_race": 0.839
+  },
+  {
+   "threshold": 0.09,
+   "auto_rate": 0.5878,
+   "wrong_auto_rate": 0.0601,
+   "air_race": 0.788,
+   "eo_race": 0.867
+  },
+  {
+   "threshold": 0.1,
+   "auto_rate": 0.5878,
+   "wrong_auto_rate": 0.0601,
+   "air_race": 0.788,
+   "eo_race": 0.867
+  },
+  {
+   "threshold": 0.11,
+   "auto_rate": 0.5879,
+   "wrong_auto_rate": 0.0601,
+   "air_race": 0.788,
+   "eo_race": 0.867
+  },
+  {
+   "threshold": 0.12,
+   "auto_rate": 0.6516,
+   "wrong_auto_rate": 0.067,
+   "air_race": 0.82,
+   "eo_race": 0.899
+  },
+  {
+   "threshold": 0.13,
+   "auto_rate": 0.6516,
+   "wrong_auto_rate": 0.067,
+   "air_race": 0.821,
+   "eo_race": 0.899
+  },
+  {
+   "threshold": 0.14,
+   "auto_rate": 0.6517,
+   "wrong_auto_rate": 0.067,
+   "air_race": 0.821,
+   "eo_race": 0.899
+  },
+  {
+   "threshold": 0.15,
+   "auto_rate": 0.6518,
+   "wrong_auto_rate": 0.067,
+   "air_race": 0.82,
+   "eo_race": 0.899
+  },
+  {
+   "threshold": 0.16,
+   "auto_rate": 0.6719,
+   "wrong_auto_rate": 0.0691,
+   "air_race": 0.827,
+   "eo_race": 0.906
+  },
+  {
+   "threshold": 0.17,
+   "auto_rate": 0.6727,
+   "wrong_auto_rate": 0.0693,
+   "air_race": 0.827,
+   "eo_race": 0.906
+  },
+  {
+   "threshold": 0.18,
+   "auto_rate": 0.7619,
+   "wrong_auto_rate": 0.0807,
+   "air_race": 0.865,
+   "eo_race": 0.935
+  },
+  {
+   "threshold": 0.19,
+   "auto_rate": 0.762,
+   "wrong_auto_rate": 0.0807,
+   "air_race": 0.865,
+   "eo_race": 0.935
+  },
+  {
+   "threshold": 0.2,
+   "auto_rate": 0.7765,
+   "wrong_auto_rate": 0.0823,
+   "air_race": 0.871,
+   "eo_race": 0.938
+  }
+ ],
+ "settings": {
+  "risk_appetite": 0.05,
+  "gate": {
+   "auc": 0.8,
+   "ece": 0.03,
+   "appetite_slack": 0.01,
+   "eo": 0.8,
+   "air_floor": 0.7,
+   "four_fifths": 0.8
+  },
+  "window": 2000,
+  "retrain_windows": 10,
+  "stream_windows": 48,
+  "stream_applications": 96000
+ },
+ "sensitivity": [
+  {
+   "appetite": 0.03,
+   "champion_threshold": 0.06,
+   "automated_rate": 0.024,
+   "wrong_approvals": 81,
+   "wrong_approval_rate": 0.0351,
+   "air_race": 0.759,
+   "eo_race": 0.882,
+   "kill_switches": 2,
+   "challengers_approved": 1
+  },
+  {
+   "appetite": 0.04,
+   "champion_threshold": 0.085,
+   "automated_rate": 0.0818,
+   "wrong_approvals": 334,
+   "wrong_approval_rate": 0.0425,
+   "air_race": 0.668,
+   "eo_race": 0.764,
+   "kill_switches": 4,
+   "challengers_approved": 3
+  },
+  {
+   "appetite": 0.05,
+   "champion_threshold": 0.155,
+   "automated_rate": 0.2232,
+   "wrong_approvals": 986,
+   "wrong_approval_rate": 0.046,
+   "air_race": 0.785,
+   "eo_race": 0.896,
+   "kill_switches": 3,
+   "challengers_approved": 2
+  }
+ ]
+}
