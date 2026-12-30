@@ -9,6 +9,9 @@
 \usepackage{microtype}
 \usepackage{balance}
 \usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tabularx}
 \graphicspath{{figures/}}
 \input{tables/numbers.tex}
 \title{Governing a Mortgage Fast-Track Agent Across Data, Model and Inference on Real HMDA Applications}
@@ -43,7 +46,25 @@ The data are the public HMDA loan/application register for Delaware in 2019, 202
 The agent estimates $p = P(\text{deny} \mid x)$ with a calibrated model. If $p$ is at most the approved threshold $t$, the inputs pass validation and automation is on, it approves; otherwise it refers the application to a credit officer with the three features that pushed $p$ up most. It never declines: every adverse decision is a person's. The threshold is set by the bank's risk appetite: the largest $t$ for which, on a held-out calibration split, at most 5\% of auto-approved applications were ones the lender denied (Section~\ref{sec:tradeoff} explains why 5\% and not 4\%).
 
 \section{The Governed Pipeline}
-Figure~\ref{fig:pipeline} shows the three stages. Each stage has a gate; nothing passes a gate without a logged result.
+Figure~\ref{fig:pipeline} shows the three stages, and Table~\ref{tab:pipeline} lists what flows through each one. The output of each stage is the input of the next, and each stage ends in a gate: the data gate decides whether the data may be used to train, the validation gate and approval decide whether a model may run, and the production monitors decide whether automation may continue. Nothing passes a gate without a logged result, and a failure at any gate stops the pipeline at that point rather than passing the problem downstream.
+
+\begin{table*}[t]
+\centering
+\caption{The governed pipeline, data $\rightarrow$ model $\rightarrow$ inference}
+\label{tab:pipeline}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{1.25cm}p{2.9cm}XX p{3.0cm}@{}}
+\toprule
+Stage & Input & Steps & Gate (fails if) & Output \\
+\midrule
+1 Data & 3 raw HMDA files (2019, 2021, 2023), 99 columns & register each file (SHA-256, rows, source query); assign one role per column; leakage scan; proxy scan; data contract; bias report; clean (debt-to-income bands to midpoints, ``Exempt'' to missing); split 2019 into 70/15/15 & a column is unclassified; a model input leaks (single-column AUC $\geq$ 0.85); a proxy has no written justification; inputs breach the contract & 21 clean inputs; separate audit view of protected attributes; data version \\
+2 Model & 2019 train, calibration and test splits & train naive Bayes, logistic regression, LightGBM, reweighed LightGBM and LightGBM without LTV; isotonic calibration; threshold from risk appetite; measure on test split; TreeSHAP reason codes; register with data version & AUC $<$ 0.80; ECE $>$ 0.03; wrong auto-approvals $>$ appetite + 1 point; EO $<$ 0.80 or AIR $<$ 0.70 for any lens; banned input; no reasons; no named approval (AIR $<$ 0.80 also needs a written acknowledgement) & one approved champion with threshold, fingerprint and approval record \\
+3 Inference & approved model; 2021 and 2023 applications in windows of 2,000 & batch contract; per-record validation; score; approve or refer with reasons; log each decision; after outcomes arrive, risk, calibration, fairness and drift monitors; kill switch; challenger retraining & monitor alarm (automation stops); batch breaches the contract (window referred); challenger fails the gate or lacks approval (stays off) & decisions, monitor reports, governance events, hash-chained audit log \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
@@ -67,7 +88,39 @@ Table~\ref{tab:models} shows the results. Naive Bayes fails the fairness check (
 \subsection{Inference Stage}
 In production, each window of 2,000 applications first passes the data contract. A failure is a data incident: the whole window goes to people and the model is not blamed. Each record is then validated: a value out of range, a category never seen in training, or missing income sends that application to a person. Once the lender's decisions for a window are known, four monitors run. Risk checks the wrong auto-approval rate against appetite plus one point. Calibration compares mean predicted with observed denial rate (tolerance three points). Fairness computes equal opportunity and AIR per lens over the last five windows, judging only after three windows of evidence, in an audit view the decision path never sees. Drift computes the population stability index of $p$.
 
-A risk, calibration or fairness alarm triggers the kill switch: every application goes to a credit officer. Their decisions become fresh labels. After ten windows, a challenger is trained on them together with earlier labelled data, calibrated and validated on the recent population, and put through the same gate. It goes live only with a named approval. A first design answered alarms by tightening the threshold instead; on 2021 data that kept wrong approvals within appetite but dropped the race AIR to about 0.4, because a lower cut-off widens the gap between groups with different base rates. It was replaced by the kill switch.
+Algorithm~\ref{alg:inference} gives the production loop. A risk, calibration or fairness alarm triggers the kill switch: every application goes to a credit officer. Their decisions become fresh labels. After ten windows, a challenger is trained on them together with earlier labelled data, calibrated and validated on the recent population, and put through the same gate. It goes live only with a named approval. A first design answered alarms by tightening the threshold instead; on 2021 data that kept wrong approvals within appetite but dropped the race AIR to about 0.4, because a lower cut-off widens the gap between groups with different base rates. It was replaced by the kill switch.
+
+\begin{algorithm}[t]
+\caption{Governed inference loop}
+\label{alg:inference}
+\footnotesize
+\begin{algorithmic}[1]
+\Require approved model $m$ with threshold $t$; mode $\gets$ \textsc{auto}
+\For{each window $W$ of 2,000 applications}
+  \If{$W$ breaches the data contract}
+    \State refer all of $W$; log a data incident; \textbf{continue}
+  \EndIf
+  \For{each application $x \in W$}
+    \State $p \gets m(x)$ \Comment{calibrated P(deny)}
+    \If{mode = \textsc{auto} \textbf{and} $x$ valid \textbf{and} $p \le t$}
+      \State approve $x$
+    \Else
+      \State refer $x$ with reasons or validation flag
+    \EndIf
+    \State append (id, input digest, $m$, $p$, decision) to log
+  \EndFor
+  \State observe lender decisions; run risk, calibration, fairness, drift monitors
+  \If{alarm \textbf{and} mode = \textsc{auto}}
+    \State mode $\gets$ \textsc{human}; request retraining
+  \ElsIf{mode = \textsc{human} \textbf{and} 10 windows of human decisions}
+    \State train challenger $c$ on them; validate with the same gate
+    \If{$c$ passes \textbf{and} a named approver signs}
+      \State $m \gets c$; mode $\gets$ \textsc{auto}
+    \EndIf
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
 
 Every check, approval, mode change and decision is appended to a hash-chained log: each entry stores the previous entry's SHA-256 digest, so an edit, deletion or reordering breaks the chain at that entry. A decision entry holds the application identifier, a digest of its inputs, the model identifier, $p$, the threshold, the decision and its reasons or flag. The log refuses any protected attribute.
 
