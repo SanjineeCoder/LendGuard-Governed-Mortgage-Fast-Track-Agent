@@ -2,7 +2,7 @@
 
 AI governance across **data → model → inference** for a mortgage fast-track agent, on real public
 **HMDA** applications (Delaware). Trained on 2019; deployed on 96,000 applications from 2021 and 2023.
-AI Governance and Risk Management course project, FAST-NUCES Karachi. Sanjinee (25K-7627).
+AI Governance and Risk Management course project, FAST-NUCES Karachi. Sanjinee.
 
 The agent **approves** low-risk applications and **refers** everything else to a credit officer with reasons.
 **It never declines.** No LLM or generative model is used anywhere.
