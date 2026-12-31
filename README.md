@@ -7,6 +7,11 @@ AI Governance and Risk Management course project, FAST-NUCES Karachi. Sanjinee.
 The agent **approves** low-risk applications and **refers** everything else to a credit officer with reasons.
 **It never declines.** No LLM or generative model is used anywhere.
 
+
+**Live dashboard:** [Dashboard](https://github.com/SanjineeCoder/LendGuard-Governed-Mortgage-Fast-Track-Agent/)
+
+[![Open the dashboard](https://img.shields.io/badge/dashboard-open-e4002b)](https://github.com/SanjineeCoder/LendGuard-Governed-Mortgage-Fast-Track-Agent/)
+
 ## Results on the same 96,000 applications
 
 | | A ungoverned | B governed model, no production controls | C governed pipeline |
