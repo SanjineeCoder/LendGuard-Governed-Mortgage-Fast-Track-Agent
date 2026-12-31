@@ -48,6 +48,10 @@ make all         # evaluate -> docs -> dashboard -> verify -> test -> report
 | `make verify` | re-verify all 96,078 audit-log entries |
 | `make test` / `make check` | 66 tests / with branch coverage |
 | `make report` | figures, tables and the IEEE PDF (`report/`) |
+| `python3 show_training.py` | prints training, testing and all 48 deployment windows as they happen (about 1 min) |
+
+**Notebooks** (`notebooks/`): `governed_lending_pipeline.ipynb` is the full presentation of the project, run end to end
+with every output and chart saved; `governed_lending_walkthrough.ipynb` is a short stage-by-stage tour.
 
 ## Repository
 
@@ -58,8 +62,9 @@ data_raw/           the three HMDA files and their source queries and hashes
 results/            results.json, model_registry.json, audit_log.jsonl.gz (+ head digest), dashboard.html
 docs/governance/    generated governance documents
 docs/index.html     the dashboard for GitHub Pages
-notebooks/          walkthrough notebook
-report/             IEEE report source, figures, tables
+notebooks/          presentation notebook and short walkthrough
+show_training.py    console view of training, testing and deployment
+report/             IEEE report (PDF and LaTeX source), figures, tables
 ```
 
 ## Honest limits
